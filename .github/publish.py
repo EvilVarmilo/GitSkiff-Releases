@@ -1,4 +1,4 @@
-"""Promote only the six validated files from a temporary delivery branch."""
+"""Promote only the seven validated files from a temporary delivery branch."""
 import hashlib
 import json
 import os
@@ -34,8 +34,8 @@ def prepare(tag):
         raise ValueError("Expected vMAJOR.MINOR.PATCH")
     prefix = f"GitSkiff-{tag[1:]}-windows-x64"
     names = [prefix + "-setup.exe", prefix + "-portable.zip",
-             "GitSkiff-linux-x86_64.tar.gz", "GitSkiff-macos-arm64.zip",
-             "GitSkiff-macos-x86_64.zip", "SHA256SUMS.txt"]
+             "GitSkiff-linux-x86_64.tar.gz", "GitSkiff-linux-aarch64.tar.gz",
+             "GitSkiff-macos-arm64.zip", "GitSkiff-macos-x86_64.zip", "SHA256SUMS.txt"]
     base = git("rev-parse", "HEAD^")
     changed = git("diff", "--name-only", base, "HEAD").splitlines()
     if sorted(changed) != sorted("packages/" + name for name in names):
@@ -68,9 +68,12 @@ def publish():
 - **安装版**　运行 `*-windows-x64-setup.exe`，可选择添加「通过 GitSkiff 打开」右键菜单。
 - **便携版**　解压 `*-windows-x64-portable.zip` 后运行 `GitSkiff.exe`，不会注册右键菜单。
 
-## Linux x64
+## Linux
 
-解压 `GitSkiff-linux-x86_64.tar.gz` 后运行 `./GitSkiff/gitskiff`。桌面需要 X11 或 Wayland、图形驱动和中文字体，系统目录选择使用 `xdg-desktop-portal` 及其桌面后端。依赖与 Debian 12 的安装命令见[下载页](https://github.com/EvilVarmilo/GitSkiff-Releases#linux-x64)。
+- **x64**　解压 `GitSkiff-linux-x86_64.tar.gz` 后运行 `./GitSkiff/gitskiff`。
+- **ARM64**　解压 `GitSkiff-linux-aarch64.tar.gz` 后运行 `./GitSkiff/gitskiff`。
+
+桌面需要 X11 或 Wayland、图形驱动和中文字体，系统目录选择使用 `xdg-desktop-portal` 及其桌面后端。依赖与 Debian 12 的安装命令见[下载页](https://github.com/EvilVarmilo/GitSkiff-Releases#linux)。
 
 ## macOS
 
@@ -79,7 +82,7 @@ def publish():
 
 也可从终端运行包内的 `Contents/MacOS/gitskiff`。两个 macOS 构建都只使用本地临时签名，未做 Developer ID 签名或公证，首次打开时需在 Finder 中右键选择「打开」。
 
-- **校验文件**　`SHA256SUMS.txt` 包含上述五个软件包的 SHA-256。
+- **校验文件**　`SHA256SUMS.txt` 包含上述六个软件包的 SHA-256。
 
 GitHub 自动生成的 Source code 压缩包只包含下载页和发布脚本。"""
     draft = api("POST", "releases", {

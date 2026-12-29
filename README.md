@@ -17,11 +17,12 @@ GitSkiff 是一款使用 Rust 和 GPUI 构建的桌面 Git 客户端。通过提
 
 安装版和便携版共用当前用户的设置。
 
-## Linux x64
+## Linux
 
-| 文件 | 使用方式 |
-| --- | --- |
-| `GitSkiff-linux-x86_64.tar.gz` | 解压后运行 `./GitSkiff/gitskiff`，可在命令后加仓库路径。 |
+| 文件 | 架构 | 使用方式 |
+| --- | --- | --- |
+| `GitSkiff-linux-x86_64.tar.gz` | x64 | 解压后运行 `./GitSkiff/gitskiff`，可在命令后加仓库路径。 |
+| `GitSkiff-linux-aarch64.tar.gz` | ARM64 | 解压后运行 `./GitSkiff/gitskiff`，可在命令后加仓库路径。 |
 
 桌面需要 X11 或 Wayland、图形驱动和中文字体，系统目录选择使用 `xdg-desktop-portal` 及其桌面后端。Debian 12 可先安装以下依赖。
 
@@ -42,7 +43,7 @@ sudo apt install git libxcb1 libxkbcommon-x11-0 libfontconfig1 libvulkan1 \
 
 ## 校验文件
 
-`SHA256SUMS.txt` 列出同一版本五个软件包的 SHA-256。GitHub 自动生成的 **Source code** 压缩包仅包含本下载仓库的文件，不能用于安装 GitSkiff。
+`SHA256SUMS.txt` 列出同一版本六个软件包的 SHA-256。GitHub 自动生成的 **Source code** 压缩包仅包含本下载仓库的文件，不能用于安装 GitSkiff。
 
 下载全部软件包后，在下载目录运行以下命令核对（Windows 在 PowerShell 中将输出与 `SHA256SUMS.txt` 逐项比对）：
 

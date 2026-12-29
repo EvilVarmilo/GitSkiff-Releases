@@ -1,4 +1,4 @@
-name: Publish Windows
+name: Publish Release
 on:
   push:
     branches: ['incoming/v*']

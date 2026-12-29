@@ -31,17 +31,18 @@ sudo apt install git libxcb1 libxkbcommon-x11-0 libfontconfig1 libvulkan1 \
   xdg-desktop-portal xdg-desktop-portal-gtk
 ```
 
-## macOS arm64
+## macOS
 
-| 文件 | 使用方式 |
-| --- | --- |
-| `GitSkiff-macos-arm64.zip` | 解压后打开 `GitSkiff.app`，也可从终端运行包内的 `Contents/MacOS/gitskiff`。 |
+| 文件 | 架构 | 使用方式 |
+| --- | --- | --- |
+| `GitSkiff-macos-arm64.zip` | Apple Silicon | 解压后打开 `GitSkiff.app`，也可从终端运行包内的 `Contents/MacOS/gitskiff`。 |
+| `GitSkiff-macos-x86_64.zip` | Intel | 解压后打开 `GitSkiff.app`，也可从终端运行包内的 `Contents/MacOS/gitskiff`。 |
 
-适用于 Apple Silicon。此构建使用本地临时签名，未做 Developer ID 签名或公证，首次打开时需在 Finder 中右键选择「打开」。界面快捷键可用 ⌘ 代替 Ctrl。
+两个构建均使用本地临时签名，未做 Developer ID 签名或公证，首次打开时需在 Finder 中右键选择「打开」。界面快捷键可用 ⌘ 代替 Ctrl。
 
 ## 校验文件
 
-`SHA256SUMS.txt` 列出同一版本四个软件包的 SHA-256。GitHub 自动生成的 **Source code** 压缩包仅包含本下载仓库的文件，不能用于安装 GitSkiff。
+`SHA256SUMS.txt` 列出同一版本五个软件包的 SHA-256。GitHub 自动生成的 **Source code** 压缩包仅包含本下载仓库的文件，不能用于安装 GitSkiff。
 
 下载全部软件包后，在下载目录运行以下命令核对（Windows 在 PowerShell 中将输出与 `SHA256SUMS.txt` 逐项比对）：
 
